@@ -1,6 +1,6 @@
 ---
 name: photo-retouch
-description: Professional portrait retouching methodology for AI image-editing workflows — exhaustive pre-flight analysis, single-shot generation discipline, identity-anchor verification, and aesthetic element judgment. Use when the user asks to 精修, retouch, 修图, beautify, or clean up portrait/photo/headshot/写真/客片 images (people photos with identity to preserve) — also for re-imagination edits — 换动作, 换姿势, 换视角, 换角度, 换表情, pose change, camera-angle change, expression change — and outpainting/扩图/uncrop. NOT for product shots, illustrations, or background-only edits. Works with any image-editing capability (e.g. the image-forge skill); costs per generation depend on your backend (image-forge fal/nb21 tier: ≈$0.08/img) plus optional user-approved rework rounds.
+description: Retouching methodology for people-photos where identity must be preserved: pre-flight analysis, single-shot discipline, 8-point identity anchors, aesthetic judgment. Use for 精修/retouch/修图/写真/客片, also pose·angle·expression swaps (换姿势/换视角/换表情) and 扩图/outpaint. NOT for product shots, illustrations, background-only edits. Pairs with image-forge; pricing lives in its registry.
 ---
 
 # photo-retouch — Portrait Retouching Methodology
@@ -15,7 +15,10 @@ auto-regenerate; no rework without the user seeing the image first.
 
 **Execution**: this skill defines WHAT to do; perform edits through your environment's
 image-editing capability (e.g. an image-forge-type skill; recommended model class:
-instruction-editing models with SSIM-verified in-place behavior, ≈$0.08/img tier).
+instruction-editing models with SSIM-verified in-place behavior — image-forge `nb21` on **fal**
+is the reference for in-place fidelity). Pricing varies by model/resolution/quality and is
+token- or per-image based depending on the channel; read the engine's registry/`--dry-run`
+estimate instead of assuming a fixed per-image price.
 **Prerequisite**: the session model needs native vision — the analysis step is invalid
 if it relies on image-description relay tools.
 
@@ -115,4 +118,13 @@ your typical scenes; consider a pre-approved two-round split (scene surgery / ae
 
 ## Companion
 
-Execution engine: **[image-forge](https://github.com/x-rush/image-forge)** — multi-provider (fal.ai / Replicate) generation CLI with model registry, budget controls, and SSIM tooling. Any equivalent editing backend works.
+Execution engine: **[image-forge](https://github.com/x-rush/image-forge)** — registry-v2 generation CLI (fal.ai default + Replicate as a first-class channel) with `--dry-run`, budget gate, SSIM tooling and per-channel pricing.
+Practical mapping for this skill:
+- correction / re-imagination (Class A/B) → `--model nb21` on **fal** (best in-place fidelity); `--provider replicate` is cheaper but repaints more, so avoid it when identity matters
+- expansion (Class C) → any model accepting aspect change; prefer `nb21`/`flare`
+- always pre-flight: `--dry-run` (no key, no cost) to verify params; then one generation per photo
+- verify in-place quality with `ffmpeg -i in -i out -lavfi ssim -f null -`; anchors decide, not SSIM (Class B expects low SSIM)
+
+## Self-check
+
+`node scripts/verify.mjs`（description 长度 ≤500、无过期定价、章节与 reference 完整、引擎说明含 `--dry-run` 与通道差异）。

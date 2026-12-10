@@ -25,11 +25,18 @@ Class B is backed by modern instruction models (Nano Banana 2.1 officially suppo
 ## Requirements
 
 - Session model with **native vision** (the analysis step is invalid via relay description tools)
-- An image-editing backend — pairs with **[image-forge](https://github.com/x-rush/image-forge)** (multi-provider generation CLI, fal.ai + Replicate); any instruction-editing capability works
+- An image-editing backend — pairs with **[image-forge](https://github.com/x-rush/image-forge)** (registry-v2 CLI: fal default + Replicate first-class, `--dry-run`, budget gate); any instruction-editing capability works
 
 ## Cost profile
 
-Correction work ≈1 generation per photo (user-approved rework rounds extra). See the companion engine for per-model pricing (retouch tier ≈$0.08/img).
+Correction work ≈1 generation per photo (user-approved rework rounds extra).
+Pricing is **not a fixed per-image number**: image-forge keeps it in `models.json` (per image or per token depending on the channel/model/quality/resolution). Use `gen-image.mjs --dry-run` for an estimate before spending, and treat the provider console as authoritative.
+
+## Self-check
+
+```bash
+node scripts/verify.mjs   # description 长度 / 过期定价 / 必需章节 / reference 文件 / 引擎说明
+```
 
 ## License
 
