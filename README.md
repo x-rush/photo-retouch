@@ -4,6 +4,20 @@ Professional portrait-retouching methodology pack for AI coding agents (SKILL.md
 
 **The contract**: correction work = one generation per photo. Read everything up front (bystanders counted, clutter itemized, color direction designed, facial flaws enumerated), compose one final prompt, generate once, then return the image with an 8-point identity-anchor verification and honest suggestions. Never auto-regenerate; never invent suggestions when the result is clean.
 
+## Install (Agent Skills channel)
+
+```bash
+npx skills add x-rush/photo-retouch -y        # installs into .agents/skills/ for Claude Code, Codex, Cursor, Copilot, Gemini CLI, Cline, …
+```
+
+Verify the CLI is installed and find the entry points before spending anything:
+
+```bash
+node .agents/skills/photo-retouch/scripts/verify.mjs   # offline, no API keys
+node .agents/skills/photo-retouch/scripts/verify.mjs    # zero-cost credential probe
+```
+
+
 ## Three edit classes
 
 | Class | Covers | Discipline |
@@ -37,6 +51,19 @@ Pricing is **not a fixed per-image number**: image-forge keeps it in `models.jso
 ```bash
 node scripts/verify.mjs   # description 长度 / 过期定价 / 必需章节 / reference 文件 / 引擎说明
 ```
+
+## Security and trust
+
+Skills run with the permissions of your agent, so here is exactly what this skill does and does not do:
+
+- **Network**: only the generation providers (fal, Replicate, and the music/ASR providers), over HTTPS. No analytics, no telemetry, no third-party endpoints.
+- **Files**: writes only to the output directory you pass with `--out`, plus the ledger `scripts/gen-log.jsonl` and budget file `scripts/budget.json`.
+- **Credentials**: read from environment variables, a gitignored token file, or `~/.dsh/keys/<channel>`. They are never logged, never written into artifacts, and never sent anywhere except the provider they belong to.
+- **Money**: every paid call is preceded by an estimate; `--dry-run` and `--check` are free and offline; a monthly budget can hard-block (exit 2).
+- **No shell-out beyond `ffmpeg`/`ffprobe`** for local media work, invoked with argument arrays (never string concatenation).
+
+Audit the code before installing: it is a few hundred lines of plain ESM per script, no dependencies, no build step.
+
 
 ## License
 
