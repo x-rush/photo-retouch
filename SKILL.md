@@ -1,6 +1,6 @@
 ---
 name: photo-retouch
-description: Retouching methodology for people-photos where identity must be preserved: pre-flight analysis, single-shot discipline, 8-point identity anchors, aesthetic judgment. Use for 精修/retouch/修图/写真/客片, also pose·angle·expression swaps (换姿势/换视角/换表情) and 扩图/outpaint. NOT for product shots, illustrations, background-only edits. Pairs with image-forge; pricing lives in its registry.
+description: "Retouching methodology for people-photos where identity must be preserved: pre-flight analysis, single-shot discipline, 8-point identity anchors, aesthetic judgment. Use for 精修/retouch/修图/写真/客片, also pose·angle·expression swaps (换姿势/换视角/换表情) and 扩图/outpaint. NOT for product shots, illustrations, background-only edits. Pairs with image-forge; pricing lives in its registry."
 ---
 
 # photo-retouch — Portrait Retouching Methodology
